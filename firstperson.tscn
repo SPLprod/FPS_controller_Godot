@@ -1,0 +1,203 @@
+[gd_scene format=4 uid="uid://ba4mxfvoj7um5"]
+
+[ext_resource type="Texture2D" uid="uid://bojdv0bm7pji0" path="res://Textures/32herbe.png" id="1_v6jpt"]
+[ext_resource type="Script" uid="uid://b3to6n66l0kb8" path="res://character_body_3d.gd" id="2_brxqm"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_v6jpt"]
+sky_top_color = Color(0.34452116, 0.40884948, 0.7855901, 1)
+sky_horizon_color = Color(0.6784898, 0.6780566, 0.7954415, 1)
+ground_bottom_color = Color(0.2567979, 0.19073692, 0.28353584, 1)
+ground_horizon_color = Color(0.6784898, 0.6780566, 0.7954415, 1)
+energy_multiplier = 0.95
+
+[sub_resource type="Sky" id="Sky_brxqm"]
+sky_material = SubResource("ProceduralSkyMaterial_v6jpt")
+
+[sub_resource type="Environment" id="Environment_ww82i"]
+background_mode = 2
+sky = SubResource("Sky_brxqm")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2kk2n"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_v6jpt"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_wd5rq"]
+font_size = 12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wd5rq"]
+albedo_color = Color(1, 0.25, 0.25, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_natfy"]
+albedo_color = Color(1, 0.5625, 0.25, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1e2ue"]
+albedo_color = Color(1, 0.875, 0.25, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hrl5r"]
+albedo_color = Color(0.25, 0.7499999, 1, 1)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_brxqm"]
+_surfaces = [{
+"aabb": AABB(-25, -0.005, -25, 50, 0.01, 50),
+"attribute_data": PackedByteArray("AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/AACAPwAAgD8AAIA/AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAPwAAgD8AAIA/"),
+"format": 34359738391,
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 36,
+"vertex_data": PackedByteArray("AADIwQrXo7sAAMhBAADIwQrXo7sAAMjBAADIwQrXozsAAMjBAADIQQrXo7sAAMjBAADIwQrXo7sAAMjBAADIwQrXo7sAAMhBAADIwQrXozsAAMjBAADIwQrXo7sAAMjBAADIQQrXo7sAAMjBAADIwQrXozsAAMjBAADIwQrXozsAAMhBAADIwQrXo7sAAMhBAADIwQrXo7sAAMhBAADIwQrXozsAAMhBAADIQQrXozsAAMhBAADIQQrXozsAAMhBAADIwQrXozsAAMhBAADIwQrXozsAAMjBAADIwQrXo7sAAMhBAADIQQrXo7sAAMhBAADIQQrXo7sAAMjBAADIQQrXozsAAMhBAADIQQrXo7sAAMhBAADIwQrXo7sAAMhBAADIQQrXo7sAAMjBAADIQQrXo7sAAMhBAADIQQrXozsAAMhBAADIQQrXo7sAAMjBAADIQQrXozsAAMjBAADIwQrXozsAAMjBAADIwQrXozsAAMjBAADIQQrXozsAAMjBAADIQQrXozsAAMhBAADIQQrXozsAAMhBAADIQQrXozsAAMjBAADIQQrXo7sAAMjBAAD/f/9//n8AAP9//3/+fwAA/3//f/5//38AAP//AAD/fwAA//8AAP9/AAD//wAA/////wAA/z//////AAD/P/////8AAP8/AAD/f/9//n8AAP9//3/+fwAA/3//f/5//3//fwAA/z//f/9/AAD/P/9//38AAP8//3//////AAD/f/////8AAP9//////wAA/38AAP//AAD/fwAA//8AAP9/AAD//wAA/3//fwAA/z//f/9/AAD/P/9//38AAP8/////f/9//n////9//3/+f////3//f/5//////wAA/z//////AAD/P/////8AAP8//3//////AAD/f/////8AAP9//////wAA////f/9//n////9//3/+f////3//f/5/")
+}]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ww82i"]
+albedo_texture = ExtResource("1_v6jpt")
+uv1_scale = Vector3(50, 50, 50)
+uv1_triplanar_sharpness = 22.627432
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_ww82i"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wd5rq"]
+
+[node name="firstperson" type="Node3D" unique_id=1535382534]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1816964343]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_color = Color(1, 1, 0.7019608, 1)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=851904401]
+environment = SubResource("Environment_ww82i")
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=1491566525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.03, 0)
+script = ExtResource("2_brxqm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1530902773]
+shape = SubResource("CapsuleShape3D_2kk2n")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=107822931]
+mesh = SubResource("CapsuleMesh_v6jpt")
+
+[node name="Head" type="Node3D" parent="Player" unique_id=1208155934]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51812124, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Player/Head" unique_id=1143462556]
+fov = 90.0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Player/Head/Camera3D" unique_id=2011482634]
+
+[node name="Game info" type="Label" parent="Player/Head/Camera3D/CanvasLayer" unique_id=150476178]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+offset_right = 143.0
+grow_vertical = 0
+text = "FPS controller v0.1"
+label_settings = SubResource("LabelSettings_wd5rq")
+vertical_alignment = 2
+
+[node name="Crosshair" type="Label" parent="Player/Head/Camera3D/CanvasLayer" unique_id=1074078093]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "•"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RayCast3D" type="RayCast3D" parent="Player/Head/Camera3D" unique_id=316595858]
+transform = Transform3D(1, 0, 0, 0, -1.3113416e-07, -1, 0, 3, -4.371139e-08, 0, 0, 0)
+
+[node name="Map" type="Node3D" parent="." unique_id=1634662727]
+
+[node name="plateforme 1" type="CSGBox3D" parent="Map" unique_id=719530928]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.869, 0.48, 2.587)
+use_collision = true
+size = Vector3(8.706055, 1, 6.1746826)
+material = SubResource("StandardMaterial3D_wd5rq")
+
+[node name="plateforme 2" type="CSGBox3D" parent="Map" unique_id=1289752798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.909668, 0.517, -6.0364227)
+use_collision = true
+size = Vector3(8.819, 3, 8.61)
+material = SubResource("StandardMaterial3D_natfy")
+
+[node name="plateforme 3" type="CSGBox3D" parent="Map" unique_id=96686128]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1750183, 2.9930294, -8.469015)
+use_collision = true
+size = Vector3(3.9223633, 0.04638672, 3.732544)
+material = SubResource("StandardMaterial3D_1e2ue")
+
+[node name="plateforme crouch-jump2" type="CSGBox3D" parent="Map" unique_id=1684803581]
+transform = Transform3D(1, 0, 0, 0, 0.64000005, 0, 0, 0, 1, 2.508979, 1.450242, 9.122369)
+use_collision = true
+size = Vector3(2.586, 4.473807, 2.811)
+material = SubResource("StandardMaterial3D_hrl5r")
+
+[node name="plateforme crouch-jump" type="CSGBox3D" parent="Map" unique_id=390758844]
+transform = Transform3D(1, 0, 0, 0, 0.8, 0, 0, 0, 1, -2.654, 0.71002907, 9.122)
+use_collision = true
+size = Vector3(2.586, 1.7835922, 2.811)
+material = SubResource("StandardMaterial3D_hrl5r")
+
+[node name="plateforme crouch" type="CSGBox3D" parent="Map" unique_id=1004436221]
+transform = Transform3D(1, 0, 0, 0, 0.1, 0, 0, 0, 1, -0.073, 1.373, 9.122)
+use_collision = true
+size = Vector3(2.5761719, 1, 2.8108215)
+
+[node name="ground" type="CSGBox3D" parent="Map" unique_id=1825697633]
+use_collision = true
+size = Vector3(50, 0.01, 50)
+
+[node name="CSGBakedMeshInstance3D" type="MeshInstance3D" parent="Map/ground" unique_id=870794183]
+mesh = SubResource("ArrayMesh_brxqm")
+surface_material_override/0 = SubResource("StandardMaterial3D_ww82i")
+
+[node name="B A L L" type="RigidBody3D" parent="Map" unique_id=1316958297 groups=["grabable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2881646, 1.6794423, -10.598978)
+mass = 0.01
+center_of_mass_mode = 1
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/B A L L" unique_id=2042872836]
+shape = SubResource("SphereShape3D_ww82i")
+
+[node name="CSGSphere3D" type="CSGSphere3D" parent="Map/B A L L/CollisionShape3D" unique_id=1921380441]
+
+[node name="B O X" type="RigidBody3D" parent="Map" unique_id=443805144 groups=["grabable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1, -12)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/B O X" unique_id=478303187]
+shape = SubResource("BoxShape3D_wd5rq")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Map/B O X" unique_id=84648960]
+
+[node name="Notes" type="Node3D" parent="Map" unique_id=87360207]
+
+[node name="basic movement" type="Label3D" parent="Map/Notes" unique_id=1571066517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3028655, -3.318863)
+text = "Appuyez sur ZQSD pour se déplacer
+&
+Bougez votre souris pour voir autour de sois"
+
+[node name="jump" type="Label3D" parent="Map/Notes" unique_id=1217647594]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -7.515774, 0.57668245, 1)
+text = "Appuyez sur la barre 
+ESPACE pour sauter"
+
+[node name="dash jump" type="Label3D" parent="Map/Notes" unique_id=2089475240]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -5, 4, -6)
+text = "Appuyez sur la touche MAJ
+pour utiliser le dash"
+
+[node name="crouch" type="Label3D" parent="Map/Notes" unique_id=1257341405]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -2.2496684, 1, 7.716189)
+text = "Appuyez sur Ctrl
+pour s'accroupir"
