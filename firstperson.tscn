@@ -26,6 +26,9 @@ glow_enabled = true
 [sub_resource type="LabelSettings" id="LabelSettings_wd5rq"]
 font_size = 12
 
+[sub_resource type="LabelSettings" id="LabelSettings_brxqm"]
+font_size = 12
+
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wd5rq"]
 albedo_color = Color(1, 0.25, 0.25, 1)
 
@@ -54,9 +57,33 @@ albedo_texture = ExtResource("1_v6jpt")
 uv1_scale = Vector3(50, 50, 50)
 uv1_triplanar_sharpness = 22.627432
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_brxqm"]
+bounce = 1.0
+
 [sub_resource type="SphereShape3D" id="SphereShape3D_ww82i"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_brxqm"]
+albedo_color = Color(0.95958334, 0.98, 0.735, 1)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ww82i"]
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_wd5rq"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2kk2n"]
+albedo_color = Color(0.98, 0.735, 0.735, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0uot4"]
+albedo_color = Color(0.73333335, 0.95686275, 0.98039216, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mpn23"]
+albedo_color = Color(0.735, 0.95550007, 0.98, 1)
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2kk2n"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_brxqm"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ww82i"]
+load_path = "res://.godot/imported/molly.png-aa32032b3a7e264f2233697a4cef98f1.s3tc.ctex"
 
 [node name="firstperson" type="Node3D" unique_id=1535382534]
 
@@ -71,6 +98,7 @@ environment = SubResource("Environment_ww82i")
 [node name="Player" type="CharacterBody3D" parent="." unique_id=1491566525]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.03, 0)
 script = ExtResource("2_brxqm")
+SPEED = 5.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1530902773]
 shape = SubResource("CapsuleShape3D_2kk2n")
@@ -93,7 +121,7 @@ anchor_bottom = 1.0
 offset_top = -23.0
 offset_right = 143.0
 grow_vertical = 0
-text = "FPS controller v0.1"
+text = "FPS controller v0.2"
 label_settings = SubResource("LabelSettings_wd5rq")
 vertical_alignment = 2
 
@@ -113,8 +141,26 @@ text = "•"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="debug_info" type="Label" parent="Player/Head/Camera3D/CanvasLayer" unique_id=1813082997]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_brxqm")
+vertical_alignment = 2
+
 [node name="RayCast3D" type="RayCast3D" parent="Player/Head/Camera3D" unique_id=316595858]
 transform = Transform3D(1, 0, 0, 0, -1.3113416e-07, -1, 0, 3, -4.371139e-08, 0, 0, 0)
+
+[node name="Marker3D" type="Marker3D" parent="Player/Head/Camera3D" unique_id=134277195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.710489)
+
+[node name="Ceiling detector" type="RayCast3D" parent="Player" unique_id=88961474]
 
 [node name="Map" type="Node3D" parent="." unique_id=1634662727]
 
@@ -155,6 +201,8 @@ size = Vector3(2.5761719, 1, 2.8108215)
 
 [node name="ground" type="CSGBox3D" parent="Map" unique_id=1825697633]
 use_collision = true
+collision_layer = 3
+collision_mask = 3
 size = Vector3(50, 0.01, 50)
 
 [node name="CSGBakedMeshInstance3D" type="MeshInstance3D" parent="Map/ground" unique_id=870794183]
@@ -164,20 +212,53 @@ surface_material_override/0 = SubResource("StandardMaterial3D_ww82i")
 [node name="B A L L" type="RigidBody3D" parent="Map" unique_id=1316958297 groups=["grabable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2881646, 1.6794423, -10.598978)
 mass = 0.01
+physics_material_override = SubResource("PhysicsMaterial_brxqm")
 center_of_mass_mode = 1
+can_sleep = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Map/B A L L" unique_id=2042872836]
 shape = SubResource("SphereShape3D_ww82i")
 
 [node name="CSGSphere3D" type="CSGSphere3D" parent="Map/B A L L/CollisionShape3D" unique_id=1921380441]
+material = SubResource("StandardMaterial3D_brxqm")
+
+[node name="B I G B O X" type="RigidBody3D" parent="Map" unique_id=1320873025 groups=["grabable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.628382, 2.2722816, -10.273308)
+mass = 100.0
+physics_material_override = SubResource("PhysicsMaterial_ww82i")
+can_sleep = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/B I G B O X" unique_id=2057975702]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+shape = SubResource("BoxShape3D_wd5rq")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Map/B I G B O X" unique_id=342658606]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+material = SubResource("StandardMaterial3D_2kk2n")
+
+[node name="B O X2" type="RigidBody3D" parent="Map" unique_id=1613644741 groups=["grabable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.013294, 4.680435, -10.35121)
+mass = 10.0
+physics_material_override = SubResource("PhysicsMaterial_ww82i")
+can_sleep = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Map/B O X2" unique_id=861143381]
+shape = SubResource("BoxShape3D_wd5rq")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Map/B O X2" unique_id=1020418955]
+material = SubResource("StandardMaterial3D_0uot4")
 
 [node name="B O X" type="RigidBody3D" parent="Map" unique_id=443805144 groups=["grabable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1, -12)
+mass = 10.0
+physics_material_override = SubResource("PhysicsMaterial_ww82i")
+can_sleep = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Map/B O X" unique_id=478303187]
 shape = SubResource("BoxShape3D_wd5rq")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="Map/B O X" unique_id=84648960]
+material = SubResource("StandardMaterial3D_mpn23")
 
 [node name="Notes" type="Node3D" parent="Map" unique_id=87360207]
 
@@ -201,3 +282,20 @@ pour utiliser le dash"
 transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -2.2496684, 1, 7.716189)
 text = "Appuyez sur Ctrl
 pour s'accroupir"
+
+[node name="Molly" type="RigidBody3D" parent="." unique_id=604179192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 1, -10)
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+physics_material_override = SubResource("PhysicsMaterial_2kk2n")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Molly" unique_id=845159362]
+shape = SubResource("CylinderShape3D_brxqm")
+
+[node name="Sprite3D" type="Sprite3D" parent="Molly/CollisionShape3D" unique_id=974077498]
+pixel_size = 0.003
+billboard = 2
+double_sided = false
+texture_filter = 0
+texture = SubResource("CompressedTexture2D_ww82i")
