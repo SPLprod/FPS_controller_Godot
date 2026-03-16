@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://ba4mxfvoj7um5"]
 
-[ext_resource type="Texture2D" uid="uid://bojdv0bm7pji0" path="res://Textures/32herbe.png" id="1_v6jpt"]
-[ext_resource type="Script" uid="uid://b3to6n66l0kb8" path="res://character_body_3d.gd" id="2_brxqm"]
+[ext_resource type="PackedScene" uid="uid://bvjyihqantohh" path="res://FirstPersonController.tscn" id="1_dx14k"]
+[ext_resource type="Texture2D" uid="uid://bojdv0bm7pji0" path="res://Textures/32herbe.png" id="2_s3q0k"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_v6jpt"]
 sky_top_color = Color(0.34452116, 0.40884948, 0.7855901, 1)
@@ -18,16 +18,6 @@ background_mode = 2
 sky = SubResource("Sky_brxqm")
 tonemap_mode = 2
 glow_enabled = true
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_2kk2n"]
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_v6jpt"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_wd5rq"]
-font_size = 12
-
-[sub_resource type="LabelSettings" id="LabelSettings_brxqm"]
-font_size = 12
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wd5rq"]
 albedo_color = Color(1, 0.25, 0.25, 1)
@@ -53,7 +43,7 @@ _surfaces = [{
 }]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ww82i"]
-albedo_texture = ExtResource("1_v6jpt")
+albedo_texture = ExtResource("2_s3q0k")
 uv1_scale = Vector3(50, 50, 50)
 uv1_triplanar_sharpness = 22.627432
 
@@ -95,72 +85,11 @@ shadow_enabled = true
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=851904401]
 environment = SubResource("Environment_ww82i")
 
-[node name="Player" type="CharacterBody3D" parent="." unique_id=1491566525]
+[node name="Player" parent="." unique_id=2079569750 node_paths=PackedStringArray("debug_label", "hud", "pause_menu") instance=ExtResource("1_dx14k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.03, 0)
-script = ExtResource("2_brxqm")
-SPEED = 5.0
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1530902773]
-shape = SubResource("CapsuleShape3D_2kk2n")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=107822931]
-mesh = SubResource("CapsuleMesh_v6jpt")
-
-[node name="Head" type="Node3D" parent="Player" unique_id=1208155934]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.51812124, 0)
-
-[node name="Camera3D" type="Camera3D" parent="Player/Head" unique_id=1143462556]
-fov = 90.0
-
-[node name="CanvasLayer" type="CanvasLayer" parent="Player/Head/Camera3D" unique_id=2011482634]
-
-[node name="Game info" type="Label" parent="Player/Head/Camera3D/CanvasLayer" unique_id=150476178]
-anchors_preset = 2
-anchor_top = 1.0
-anchor_bottom = 1.0
-offset_top = -23.0
-offset_right = 143.0
-grow_vertical = 0
-text = "FPS controller v0.2"
-label_settings = SubResource("LabelSettings_wd5rq")
-vertical_alignment = 2
-
-[node name="Crosshair" type="Label" parent="Player/Head/Camera3D/CanvasLayer" unique_id=1074078093]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -11.5
-offset_right = 20.0
-offset_bottom = 11.5
-grow_horizontal = 2
-grow_vertical = 2
-text = "•"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="debug_info" type="Label" parent="Player/Head/Camera3D/CanvasLayer" unique_id=1813082997]
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -1.0
-offset_top = -23.0
-grow_horizontal = 0
-grow_vertical = 0
-label_settings = SubResource("LabelSettings_brxqm")
-vertical_alignment = 2
-
-[node name="RayCast3D" type="RayCast3D" parent="Player/Head/Camera3D" unique_id=316595858]
-transform = Transform3D(1, 0, 0, 0, -1.3113416e-07, -1, 0, 3, -4.371139e-08, 0, 0, 0)
-
-[node name="Marker3D" type="Marker3D" parent="Player/Head/Camera3D" unique_id=134277195]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.710489)
-
-[node name="Ceiling detector" type="RayCast3D" parent="Player" unique_id=88961474]
+debug_label = NodePath("Head/Camera3D/HUD/debug_info")
+hud = NodePath("Head/Camera3D/HUD")
+pause_menu = NodePath("Head/Camera3D/Pause_menu")
 
 [node name="Map" type="Node3D" parent="." unique_id=1634662727]
 
@@ -299,3 +228,5 @@ billboard = 2
 double_sided = false
 texture_filter = 0
 texture = SubResource("CompressedTexture2D_ww82i")
+
+[editable path="Player"]
