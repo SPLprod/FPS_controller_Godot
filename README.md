@@ -1,7 +1,7 @@
 # FPS controller Godot
-## Version : 0.3
+## Version : 0.4
 
-## Quick view
+## Quick overview
 
 - [About](#about)
 - [Install](#how-to-install)
@@ -20,28 +20,28 @@ The goal is to replicate the same feeling with Source games and Amnesia games
 2) Open the Godot engine
 3) Click import and select this repository's folder
 4) Feel free to use/edit this baseline for your own project
+    - Porting the `/Player_character_features` folder in your own personal project is heavily encouraged
 ___
 
 ### Changelog :
 
-- Physics
-    - Updated hitbox shape to cylinder for better physic interactions
-    - Player can no longer hold object on which they're standing on
-
-- Movement
-    - Updated walking speed while crouching (66% of normal speed)
-
-- UI / UX
-    - Made a working pause menu **(resume / quit)**
-
 - Integration
-    - Player character is now a standalone scene
-    - Added exportable nodes for HUD
+    - Reworked tree structure
+    - The player controller script is now divided in multiple scripts for better optimisation
+        - camera_control
+        - character_body_3d
+        - debug
+        - menu_manager
+        - pause_menu_control
+    - Every player features are self contained within `/Player_character_features` which includes :
+        - Scripts
+        - Player scene **(tree structure)**
+    - Player parameters are more ui friendly for beginners and editable
 
-- Bugs fixes
-    - Global variables correction
-    - Corrected rotation angles for held object rotation
-    - Fixed crouching clipping issues
+- Debug
+    - Added Noclip mode **("debug_noclip_mode" action / f3)**
+    - Added object identification **("debug_object_identifier" action / MMB)**
   
   
-![Display of the Pause Menu](./.thumbnail/V0.3.png)
+![Display of the tree structure](./.thumbnail/V0.4_Tree.png)
+![Display of the ui integration](./.thumbnail/V0.4_Ui.png)

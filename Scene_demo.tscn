@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://ba4mxfvoj7um5"]
 
-[ext_resource type="PackedScene" uid="uid://bvjyihqantohh" path="res://FirstPersonController.tscn" id="1_dx14k"]
+[ext_resource type="PackedScene" uid="uid://bvjyihqantohh" path="res://Player character features/FirstPersonController.tscn" id="1_dx14k"]
 [ext_resource type="Texture2D" uid="uid://bojdv0bm7pji0" path="res://Textures/32herbe.png" id="2_s3q0k"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_v6jpt"]
@@ -27,6 +27,10 @@ albedo_color = Color(1, 0.5625, 0.25, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1e2ue"]
 albedo_color = Color(1, 0.875, 0.25, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dx14k"]
+emission_enabled = true
+emission = Color(0.81, 0.81, 0.81, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hrl5r"]
 albedo_color = Color(0.25, 0.7499999, 1, 1)
@@ -68,6 +72,12 @@ albedo_color = Color(0.73333335, 0.95686275, 0.98039216, 1)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mpn23"]
 albedo_color = Color(0.735, 0.95550007, 0.98, 1)
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_dx14k"]
+height = 1.2133789
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s3q0k"]
+albedo_color = Color(1, 0.56078434, 0.2509804, 1)
+
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2kk2n"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_brxqm"]
@@ -85,9 +95,8 @@ shadow_enabled = true
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=851904401]
 environment = SubResource("Environment_ww82i")
 
-[node name="Player" parent="." unique_id=2079569750 node_paths=PackedStringArray("debug_label", "hud", "pause_menu") instance=ExtResource("1_dx14k")]
+[node name="Player" parent="." unique_id=2079569750 node_paths=PackedStringArray("hud", "pause_menu") instance=ExtResource("1_dx14k")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.03, 0)
-debug_label = NodePath("Head/Camera3D/HUD/debug_info")
 hud = NodePath("Head/Camera3D/HUD")
 pause_menu = NodePath("Head/Camera3D/Pause_menu")
 
@@ -110,6 +119,17 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.1750183, 2.9930294, -8.469
 use_collision = true
 size = Vector3(3.9223633, 0.04638672, 3.732544)
 material = SubResource("StandardMaterial3D_1e2ue")
+
+[node name="Test_light" type="CSGSphere3D" parent="Map/plateforme 3" unique_id=1273469101]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, -0.03928542, 0)
+material = SubResource("StandardMaterial3D_dx14k")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="Map/plateforme 3/Test_light" unique_id=281858551]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, -0.73275757, 0)
+light_bake_mode = 1
+spot_range = 4.135
+spot_attenuation = -1.0
+spot_angle_attenuation = 0.6155741
 
 [node name="plateforme crouch-jump2" type="CSGBox3D" parent="Map" unique_id=1684803581]
 transform = Transform3D(1, 0, 0, 0, 0.64000005, 0, 0, 0, 1, 2.508979, 1.450242, 9.122369)
@@ -212,6 +232,24 @@ transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, -2.2
 text = "Appuyez sur Ctrl
 pour s'accroupir"
 
+[node name="Button" type="StaticBody3D" parent="Map" unique_id=583342936 groups=["interactable"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4093315, -8.494754)
+
+[node name="Light_button" type="CSGCylinder3D" parent="Map/Button" unique_id=1216210419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6921602, 0)
+radius = 0.16
+height = 0.13092041
+
+[node name="Button_collision" type="CollisionShape3D" parent="Map/Button" unique_id=1170105016]
+transform = Transform3D(0.33, 0, 0, 0, 0.131, 0, 0, 0, 0.325, 0, 0.6968009, 0)
+shape = SubResource("CylinderShape3D_dx14k")
+
+[node name="Test_socle" type="CSGBox3D" parent="Map" unique_id=799078027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5260888, -8.494754)
+use_collision = true
+size = Vector3(0.5, 1.0460322, 0.5)
+material = SubResource("StandardMaterial3D_s3q0k")
+
 [node name="Molly" type="RigidBody3D" parent="." unique_id=604179192]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 1, -10)
 axis_lock_angular_x = true
@@ -228,5 +266,3 @@ billboard = 2
 double_sided = false
 texture_filter = 0
 texture = SubResource("CompressedTexture2D_ww82i")
-
-[editable path="Player"]
