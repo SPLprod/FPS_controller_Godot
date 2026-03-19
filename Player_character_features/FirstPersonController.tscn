@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://bvjyihqantohh"]
 
-[ext_resource type="Script" uid="uid://b3to6n66l0kb8" path="res://Player character features/Scripts/character_body_3d.gd" id="1_whdix"]
-[ext_resource type="Script" uid="uid://dyhpvkk2atnr7" path="res://Player character features/Scripts/pause_menu_control.gd" id="2_hyaw0"]
-[ext_resource type="Script" uid="uid://coirur0kbrdsm" path="res://Player character features/Scripts/debug.gd" id="3_yuo0b"]
-[ext_resource type="Script" uid="uid://bmfsrrmnpcyvm" path="res://Player character features/Scripts/menu_manager.gd" id="4_nw3uy"]
-[ext_resource type="Script" uid="uid://v3r173lf5xd6" path="res://Player character features/Scripts/camera_control.gd" id="5_qpf85"]
+[ext_resource type="Script" uid="uid://b3to6n66l0kb8" path="res://Player_character_features/Scripts/character_body_3d.gd" id="1_whdix"]
+[ext_resource type="Script" uid="uid://dyhpvkk2atnr7" path="res://Player_character_features/Scripts/pause_menu_control.gd" id="2_hyaw0"]
+[ext_resource type="Script" uid="uid://coirur0kbrdsm" path="res://Player_character_features/Scripts/debug.gd" id="3_yuo0b"]
+[ext_resource type="Script" uid="uid://bmfsrrmnpcyvm" path="res://Player_character_features/Scripts/menu_manager.gd" id="4_nw3uy"]
+[ext_resource type="Script" uid="uid://v3r173lf5xd6" path="res://Player_character_features/Scripts/camera_control.gd" id="5_qpf85"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_ww82i"]
 
@@ -49,7 +49,7 @@ anchor_bottom = 1.0
 offset_top = -23.0
 offset_right = 143.0
 grow_vertical = 0
-text = "FPS controller v0.4"
+text = "FPS controller v0.5"
 label_settings = SubResource("LabelSettings_wd5rq")
 vertical_alignment = 2
 
@@ -68,6 +68,20 @@ grow_vertical = 2
 text = "•"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Crosshair_info" type="Label" parent="Head/Camera3D/HUD/Crosshair" unique_id=1474694886]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -33.0
+offset_top = 27.0
+offset_right = 33.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="debug_info" type="Label" parent="Head/Camera3D/HUD" unique_id=850868357]
 anchors_preset = 3

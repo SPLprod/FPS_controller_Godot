@@ -1,5 +1,5 @@
 # FPS controller Godot
-## Version : 0.4
+## Version : 0.5
 
 ## Quick overview
 
@@ -20,28 +20,20 @@ The goal is to replicate the same feeling with Source games and Amnesia games
 2) Open the Godot engine
 3) Click import and select this repository's folder
 4) Feel free to use/edit this baseline for your own project
-    - Porting the `/Player_character_features` folder in your own personal project is heavily encouraged
+    - Porting the `/Player_character_features` & `/Gameplay_features` folder in your own personal project is heavily encouraged
 ___
 
 ### Changelog :
 
-- Integration
-    - Reworked tree structure
-    - The player controller script is now divided in multiple scripts for better optimisation
-        - camera_control
-        - character_body_3d
-        - debug
-        - menu_manager
-        - pause_menu_control
-    - Every player features are self contained within `/Player_character_features` which includes :
-        - Scripts
-        - Player scene **(tree structure)**
-    - Player parameters are more ui friendly for beginners and editable
+- Interactions
+    - Work in simple interactions **(Script)**
+        - Script is open to any desired interactions
+        - Added crosshair interaction info
+        - Need to add "interactable" group in project
+    - Added door interaction prototype
 
-- Debug
-    - Added Noclip mode **("debug_noclip_mode" action / f3)**
-    - Added object identification **("debug_object_identifier" action / MMB)**
-  
-  
-![Display of the tree structure](./.thumbnail/V0.4_Tree.png)
-![Display of the ui integration](./.thumbnail/V0.4_Ui.png)
+- Optimisation
+    - camera_control.gd -> aim_interaction()
+
+![Display of interaction 1](./.thumbnail/V0.5interact1.png)
+![Display of interaction 2](./.thumbnail/V0.5interact2.png)
