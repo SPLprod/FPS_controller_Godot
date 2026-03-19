@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://madtbv7v75e2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i3xnn"]
+albedo_color = Color(1, 0.25, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bwf50"]
+material = SubResource("StandardMaterial3D_i3xnn")
+size = Vector3(1.6, 2.6, 0.1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ek25m"]
+size = Vector3(1.6, 2.6, 0.1)
+
+[node name="Door" type="Node3D" unique_id=1187068575]
+
+[node name="Door" type="StaticBody3D" parent="." unique_id=2042185606 groups=["door"]]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Door" unique_id=641653690]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.3, 0)
+mesh = SubResource("BoxMesh_bwf50")
+
+[node name="Back" type="Label3D" parent="Door/MeshInstance3D" unique_id=426282343]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 1.01, -0.06322464)
+text = "Back
+"
+
+[node name="Front" type="Label3D" parent="Door/MeshInstance3D" unique_id=952243598]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0104358, 0.052079678)
+text = "Front"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Door" unique_id=590868640]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.3, 0)
+shape = SubResource("BoxShape3D_ek25m")
