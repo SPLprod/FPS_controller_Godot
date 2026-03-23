@@ -5,6 +5,7 @@ extends Node
 @onready var floor_detect : RayCast3D = $"../../Floor_detect"
 @onready var aim_marker : Marker3D = $"../../Head/Camera3D/Marker3D"
 @onready var crosshair_info : Label = $"../../Head/Camera3D/HUD/Crosshair/Crosshair_info"
+@onready var door_drag : TextureRect = $"../../Head/Camera3D/HUD/door_drag"
 
 var mouse_motion := Vector2.ZERO
 var Camera_lock : bool = false
@@ -21,7 +22,7 @@ func control(sensitivity, head, uInput, limit) :
 			camera.rotate_x(-uInput.relative.y * sensitivity)
 			camera.rotation.x = clamp(camera.rotation.x, deg_to_rad(-limit), deg_to_rad(limit))
 
-func aim_interaction(aim) : 
+func aim_interaction(aim, player) : 
 	# Aim / Visée
 	if aim.is_colliding() :
 		var collider = aim.get_collider()
@@ -67,9 +68,19 @@ func aim_interaction(aim) :
 			Holding_object = null
 	
 	if Pushing_door :
-		Pushing_door.rotation.y = clamp(Pushing_door.rotation.y, deg_to_rad(-110), deg_to_rad(110))
+		door_drag.show()
 		Camera_lock = true
-		Pushing_door.rotate_y(-mouse_motion.y * 0.01)
+		# Pulls & push door rotation to the player position - Needs to be reworked -
+		var player_side = (player.global_transform.origin - Pushing_door.global_transform.origin).normalized()
+		var door_forward = Pushing_door.global_transform.basis.z
+		var side = sign(player_side.dot(door_forward))
+		if side == 1 :
+			var torque = -mouse_motion.y * 1.5
+			Pushing_door.apply_torque(Pushing_door.global_transform.basis.y * torque)
+		if side == -1 :
+			var torque = mouse_motion.y * 1.5
+			Pushing_door.apply_torque(Pushing_door.global_transform.basis.y * torque)
 		if Input.is_action_just_released("interact") : 
+			door_drag.hide()
 			Camera_lock = false
 			Pushing_door = null
