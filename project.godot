@@ -90,8 +90,11 @@ debug_player_location={
 
 [physics]
 
-3d/physics_engine="GodotPhysics3D"
+common/physics_ticks_per_second=90
+common/physics_jitter_fix=0.0
+3d/physics_engine="Jolt Physics"
 3d/default_gravity_vector=Vector3(0, -1.5, 0)
+common/physics_interpolation=true
 
 [rendering]
 

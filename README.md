@@ -1,5 +1,5 @@
 # FPS controller Godot
-## Version : 0.5
+## Version : 0.6
 
 ## Quick overview
 
@@ -25,15 +25,13 @@ ___
 
 ### Changelog :
 
-- Interactions
-    - Work in simple interactions **(Script)**
-        - Script is open to any desired interactions
-        - Added crosshair interaction info
-        - Need to add "interactable" group in project
-    - Added door interaction prototype
+- Door
+    - Door implementation complete
+    - Modulable and easy to use
 
 - Optimisation
-    - camera_control.gd -> aim_interaction()
+    - The project itself no longer has stuttering issues
 
-![Display of interaction 1](./.thumbnail/V0.5interact1.png)
-![Display of interaction 2](./.thumbnail/V0.5interact2.png)
+That's it
+
+![Display of door customisation](./.thumbnail/V0.6.png)

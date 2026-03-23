@@ -8,11 +8,12 @@ material = SubResource("StandardMaterial3D_i3xnn")
 size = Vector3(1.6, 2.6, 0.1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ek25m"]
-size = Vector3(1.6, 2.6, 0.1)
+size = Vector3(1.6, 2.5, 0.1)
 
-[node name="Door" type="Node3D" unique_id=1187068575]
+[node name="Joint" type="Node3D" unique_id=1187068575]
 
-[node name="Door" type="StaticBody3D" parent="." unique_id=2042185606 groups=["door"]]
+[node name="Door" type="RigidBody3D" parent="." unique_id=1511800749 groups=["door"]]
+angular_damp = 8.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Door" unique_id=641653690]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.3, 0)
@@ -30,3 +31,22 @@ text = "Front"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Door" unique_id=590868640]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.3, 0)
 shape = SubResource("BoxShape3D_ek25m")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=2097989557]
+physics_interpolation_mode = 2
+disable_mode = 1
+axis_lock_linear_x = true
+axis_lock_linear_y = true
+axis_lock_linear_z = true
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+
+[node name="HingeJoint3D" type="HingeJoint3D" parent="." unique_id=1246974202]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+node_a = NodePath("../Door")
+node_b = NodePath("../StaticBody3D")
+params/bias = 0.0
+angular_limit/enable = true
+angular_limit/upper = 1.9198622
+angular_limit/lower = 0.0

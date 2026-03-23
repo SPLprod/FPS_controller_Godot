@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b3to6n66l0kb8" path="res://Player_character_features/Scripts/character_body_3d.gd" id="1_whdix"]
 [ext_resource type="Script" uid="uid://dyhpvkk2atnr7" path="res://Player_character_features/Scripts/pause_menu_control.gd" id="2_hyaw0"]
+[ext_resource type="Texture2D" uid="uid://b37sj282pqcbu" path="res://Textures/door drag.png" id="2_tyjrh"]
 [ext_resource type="Script" uid="uid://coirur0kbrdsm" path="res://Player_character_features/Scripts/debug.gd" id="3_yuo0b"]
 [ext_resource type="Script" uid="uid://bmfsrrmnpcyvm" path="res://Player_character_features/Scripts/menu_manager.gd" id="4_nw3uy"]
 [ext_resource type="Script" uid="uid://v3r173lf5xd6" path="res://Player_character_features/Scripts/camera_control.gd" id="5_qpf85"]
@@ -49,7 +50,7 @@ anchor_bottom = 1.0
 offset_top = -23.0
 offset_right = 143.0
 grow_vertical = 0
-text = "FPS controller v0.5"
+text = "FPS controller v0.6"
 label_settings = SubResource("LabelSettings_wd5rq")
 vertical_alignment = 2
 
@@ -95,6 +96,22 @@ grow_horizontal = 0
 grow_vertical = 0
 label_settings = SubResource("LabelSettings_brxqm")
 vertical_alignment = 2
+
+[node name="door_drag" type="TextureRect" parent="Head/Camera3D/HUD" unique_id=812255733]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -23.0
+offset_top = 11.0
+offset_right = 23.0
+offset_bottom = 37.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_tyjrh")
+expand_mode = 1
 
 [node name="Pause_menu" type="CanvasLayer" parent="Head/Camera3D" unique_id=2028933359]
 process_mode = 2

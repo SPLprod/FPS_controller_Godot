@@ -140,5 +140,5 @@ func _input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	if get_tree().paused : return
 	player_movement(delta)
-	FPSCamera.aim_interaction(aim)
+	FPSCamera.aim_interaction(aim, self)
 	Debug.execute(self, aim, auto_player_position_label)
