@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://madtbv7v75e2"]
+[gd_scene format=3 uid="uid://bad0odmgkqco8"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i3xnn"]
 albedo_color = Color(1, 0.25, 1, 1)
@@ -8,11 +8,11 @@ material = SubResource("StandardMaterial3D_i3xnn")
 size = Vector3(1.6, 2.6, 0.1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ek25m"]
-size = Vector3(1.6, 2.5, 0.1)
+size = Vector3(1.5, 2.5, 0.1)
 
-[node name="Joint" type="Node3D" unique_id=1187068575]
+[node name="Right door" type="Node3D" unique_id=1187068575]
 
-[node name="Door" type="RigidBody3D" parent="." unique_id=1511800749 groups=["door"]]
+[node name="Door" type="RigidBody3D" parent="." unique_id=1511800749 groups=["right_hinge_door"]]
 angular_damp = 8.0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Door" unique_id=641653690]
@@ -43,7 +43,7 @@ axis_lock_angular_y = true
 axis_lock_angular_z = true
 
 [node name="HingeJoint3D" type="HingeJoint3D" parent="." unique_id=1246974202]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 1.6, 0, 0)
 node_a = NodePath("../Door")
 node_b = NodePath("../StaticBody3D")
 params/bias = 0.0

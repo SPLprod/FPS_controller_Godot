@@ -50,7 +50,7 @@ anchor_bottom = 1.0
 offset_top = -23.0
 offset_right = 143.0
 grow_vertical = 0
-text = "FPS controller v0.6"
+text = "FPS controller v0.7"
 label_settings = SubResource("LabelSettings_wd5rq")
 vertical_alignment = 2
 

@@ -11,6 +11,8 @@ var mouse_motion := Vector2.ZERO
 var Camera_lock : bool = false
 var Holding_object = null
 var Pushing_door = null
+var Left_door : bool = false
+var Right_door : bool = false
 
 func control(sensitivity, head, uInput, limit) :
 	# Detect mouse input and translate it to camera rotation / Détecte le mouvement de la souris et le traduit en rotation de la caméra
@@ -36,9 +38,14 @@ func aim_interaction(aim, player) :
 				if collider.is_in_group("grabable") && floor_detect.get_collider() != collider :
 					Holding_object = collider
 			if Pushing_door == null :
-				if collider.is_in_group("door") && floor_detect.get_collider() != collider :
+				if collider.is_in_group("left_hinge_door") && floor_detect.get_collider() != collider :
+					print("push left")
+					Left_door = true
 					Pushing_door = collider
-					print("push")
+				elif collider.is_in_group("right_hinge_door") && floor_detect.get_collider() != collider :
+					print("push right")
+					Right_door = true
+					Pushing_door = collider
 
 		# Click once / Click unique
 		if Input.is_action_just_pressed("interact") :
@@ -51,7 +58,7 @@ func aim_interaction(aim, player) :
 		crosshair_info.text = ""
 	
 	# Keeping object in hand / Maintien de l'objet en main
-	if Holding_object :
+	if Holding_object && !Pushing_door :
 		var target = aim_marker.global_position
 		var dir = target - Holding_object.global_position
 		Holding_object.linear_velocity = dir * 10
@@ -67,20 +74,39 @@ func aim_interaction(aim, player) :
 			Holding_object.linear_velocity = dir * 4
 			Holding_object = null
 	
-	if Pushing_door :
+	elif Pushing_door && !Holding_object :
 		door_drag.show()
 		Camera_lock = true
 		# Pulls & push door rotation to the player position - Needs to be reworked -
 		var player_side = (player.global_transform.origin - Pushing_door.global_transform.origin).normalized()
 		var door_forward = Pushing_door.global_transform.basis.z
 		var side = sign(player_side.dot(door_forward))
-		if side == 1 :
-			var torque = -mouse_motion.y * 1.5
-			Pushing_door.apply_torque(Pushing_door.global_transform.basis.y * torque)
-		if side == -1 :
-			var torque = mouse_motion.y * 1.5
-			Pushing_door.apply_torque(Pushing_door.global_transform.basis.y * torque)
+		if Left_door :
+			if side == 1 :
+				var torque = -mouse_motion.y * 1.5
+				Pushing_door.apply_torque(Pushing_door.global_transform.basis.y * torque)
+			if side == -1 :
+				var torque = mouse_motion.y * 1.5
+				Pushing_door.apply_torque(Pushing_door.global_transform.basis.y * torque)
+		if Right_door :
+			if side == 1 :
+				var torque = mouse_motion.y * 1.5
+				Pushing_door.apply_torque(Pushing_door.global_transform.basis.y * torque)
+			if side == -1 :
+				var torque = -mouse_motion.y * 1.5
+				Pushing_door.apply_torque(Pushing_door.global_transform.basis.y * torque)
 		if Input.is_action_just_released("interact") : 
+			print("release")
 			door_drag.hide()
+			Left_door = false
+			Right_door = false
 			Camera_lock = false
 			Pushing_door = null
+	
+	else :
+		door_drag.hide()
+		Left_door = false
+		Right_door = false
+		Camera_lock = false
+		Pushing_door = null
+		Holding_object = null

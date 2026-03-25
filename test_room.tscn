@@ -1,7 +1,7 @@
 [gd_scene format=4 uid="uid://dkgw3imunjrcp"]
 
 [ext_resource type="PackedScene" uid="uid://bvjyihqantohh" path="res://Player_character_features/FirstPersonController.tscn" id="1_aiegb"]
-[ext_resource type="PackedScene" uid="uid://madtbv7v75e2" path="res://Gameplay_features/door.tscn" id="2_oqbmf"]
+[ext_resource type="PackedScene" uid="uid://madtbv7v75e2" path="res://Gameplay_features/left_hinge_door.tscn" id="2_oqbmf"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_oqbmf"]
 sky_top_color = Color(0.34452116, 0.40884948, 0.7855901, 1)

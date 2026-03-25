@@ -23,7 +23,8 @@ import/blender/enabled=false
 
 interactable=""
 grabable=""
-door=""
+left_hinge_door=""
+right_hinge_door=""
 
 [input]
 
