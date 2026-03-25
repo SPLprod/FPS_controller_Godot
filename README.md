@@ -1,5 +1,5 @@
 # FPS controller Godot
-## Version : 0.6
+## Version : 0.7
 
 ## Quick overview
 
@@ -26,11 +26,10 @@ ___
 ### Changelog :
 
 - Door
-    - Door implementation complete
-    - Modulable and easy to use
+    - Added default left / right door w/ interaction
 
 - Optimisation
-    - The project itself no longer has stuttering issues
+    - Prevent player from grabbing object and holding door at the same time
 
 That's it
 

@@ -3,7 +3,8 @@
 [ext_resource type="PackedScene" uid="uid://bvjyihqantohh" path="res://Player_character_features/FirstPersonController.tscn" id="1_dx14k"]
 [ext_resource type="Texture2D" uid="uid://bojdv0bm7pji0" path="res://Textures/32herbe.png" id="2_s3q0k"]
 [ext_resource type="Script" uid="uid://w1jk6o1vv3ms" path="res://Gameplay_features/interaction_exemple.gd" id="3_s3q0k"]
-[ext_resource type="PackedScene" uid="uid://madtbv7v75e2" path="res://Gameplay_features/door.tscn" id="4_4u4eu"]
+[ext_resource type="PackedScene" uid="uid://madtbv7v75e2" path="res://Gameplay_features/left_hinge_door.tscn" id="4_4u4eu"]
+[ext_resource type="PackedScene" uid="uid://bad0odmgkqco8" path="res://Gameplay_features/right_hinge_door.tscn" id="5_sgl74"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_v6jpt"]
 sky_top_color = Color(0.34452116, 0.40884948, 0.7855901, 1)
@@ -265,10 +266,7 @@ use_collision = true
 size = Vector3(0.5, 1.0460322, 0.5)
 material = SubResource("StandardMaterial3D_s3q0k")
 
-[node name="Door" parent="Map" unique_id=1187068575 instance=ExtResource("4_4u4eu")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11.599188, 0, -0.217)
-
-[node name="Molly" type="RigidBody3D" parent="." unique_id=604179192]
+[node name="Molly" type="RigidBody3D" parent="." unique_id=604179192 groups=["grabable"]]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 1, -10)
 axis_lock_angular_x = true
 axis_lock_angular_y = true
@@ -286,4 +284,8 @@ texture = SubResource("CompressedTexture2D_ww82i")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.012451172, 0)
 shape = SubResource("BoxShape3D_4u4eu")
 
-[editable path="Map/Door"]
+[node name="Joint" parent="." unique_id=315965281 instance=ExtResource("5_sgl74")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 12.415703, 0.004999876, 2.9126878)
+
+[node name="Left door" parent="." unique_id=1187068575 instance=ExtResource("4_4u4eu")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 12.412802, 0.0049996376, 1.3177867)
